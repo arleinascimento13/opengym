@@ -24,11 +24,13 @@ keeps working for self-hosting — this branch only adds a second way to run the
 
 ```
 frontend/            ← Vercel project root (rootDirectory)
-├── api/             ← serverless functions, one file per route (Vercel auto-routes /api/*)
-│   ├── _lib/        ← shared helpers (env, http, auth, Turso store) — never becomes routes
-│   ├── register/, login/, admin/ …
-│   └── health.js, config.js, me.js, data.js, …
-├── vercel.json      ← build command (CDN media) + function config
+├── api/
+│   ├── index.js     ← the ONLY function — dispatches every /api/* route by method+path
+│   │                  (Hobby allows ≤12 functions per deploy; one function sidesteps that)
+│   ├── _routes/     ← route logic, bundled into index.js — never becomes functions
+│   ├── _lib/        ← shared helpers (env, http, auth, Turso store) — never becomes functions
+│   └── routes.test.js
+├── vercel.json      ← build command (CDN media) + rewrite /api/(.*) → /api/index
 └── src/             ← the React app, unchanged except two capability gates
 ```
 
