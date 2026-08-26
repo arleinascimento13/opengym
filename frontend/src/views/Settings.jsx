@@ -153,7 +153,9 @@ export default function Settings() {
       </Section>
     )}
 
-    {(user || MOBILE) && <NotificationsCard S={S} update={update} toast={toast} />}
+    {/* Serverless (Vercel) builds have no push backend — the API reports notifications:false
+        and the whole card hides instead of offering switches that can never fire. */}
+    {(user || MOBILE) && (MOBILE || config?.notifications !== false) && <NotificationsCard S={S} update={update} toast={toast} />}
 
     {/* ---------- appearance ---------- */}
     <Section title={t('Appearance')} footer={DEMO || MOBILE ? undefined : t('synced with your profile')}>
