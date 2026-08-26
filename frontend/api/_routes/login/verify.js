@@ -1,9 +1,9 @@
 import { Buffer } from 'node:buffer'
 import { verifyAuthenticationResponse } from '@simplewebauthn/server'
-import { json, wrap } from '../_lib/http.js'
-import { takeChallenge, clearChallengeCookie, sessionCookie } from '../_lib/auth.js'
-import { ORIGIN, RP_ID, ADMIN_UIDS } from '../_lib/env.js'
-import { store } from '../_lib/store.js'
+import { json, wrap } from '../../_lib/http.js'
+import { takeChallenge, clearChallengeCookie, sessionCookie } from '../../_lib/auth.js'
+import { ORIGIN, RP_ID, ADMIN_UIDS } from '../../_lib/env.js'
+import { store } from '../../_lib/store.js'
 
 const isAdmin = user => !!user && (user.admin === true || ADMIN_UIDS.includes(user.id))
 const b64uToBuf = s => Buffer.from(s, 'base64url')

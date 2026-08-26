@@ -1,9 +1,9 @@
 import crypto from 'node:crypto'
 import { generateRegistrationOptions } from '@simplewebauthn/server'
-import { json, wrap } from '../_lib/http.js'
-import { challengeCookie } from '../_lib/auth.js'
-import { RP_ID, RP_NAME, INVITE_ONLY } from '../_lib/env.js'
-import { store } from '../_lib/store.js'
+import { json, wrap } from '../../_lib/http.js'
+import { challengeCookie } from '../../_lib/auth.js'
+import { RP_ID, RP_NAME, INVITE_ONLY } from '../../_lib/env.js'
+import { store } from '../../_lib/store.js'
 
 export default wrap(async (req, res) => {
   const name = String(req.body?.name || '').trim().slice(0, 40)

@@ -1,7 +1,7 @@
-import { json, wrap } from '../_lib/http.js'
-import { readSession } from '../_lib/auth.js'
-import { INVITE_ONLY, ADMIN_UIDS } from '../_lib/env.js'
-import { store } from '../_lib/store.js'
+import { json, wrap } from '../../_lib/http.js'
+import { readSession } from '../../_lib/auth.js'
+import { INVITE_ONLY, ADMIN_UIDS } from '../../_lib/env.js'
+import { store } from '../../_lib/store.js'
 
 const isAdmin = user => !!user && (user.admin === true || ADMIN_UIDS.includes(user.id))
 function requireAdmin(req, db) {

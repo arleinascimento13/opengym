@@ -1,5 +1,5 @@
-import { json, wrap } from './_lib/http.js'
-import { store } from './_lib/store.js'
+import { json, wrap } from '../_lib/http.js'
+import { store } from '../_lib/store.js'
 
 export default wrap(async (req, res) => {
   const db = await store.loadDb()

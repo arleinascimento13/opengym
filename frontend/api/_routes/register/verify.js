@@ -1,9 +1,9 @@
 import { Buffer } from 'node:buffer'
 import { verifyRegistrationResponse } from '@simplewebauthn/server'
-import { json, wrap } from '../_lib/http.js'
-import { takeChallenge, clearChallengeCookie, sessionCookie } from '../_lib/auth.js'
-import { ORIGIN, RP_ID, INVITE_ONLY, ADMIN_UIDS } from '../_lib/env.js'
-import { store } from '../_lib/store.js'
+import { json, wrap } from '../../_lib/http.js'
+import { takeChallenge, clearChallengeCookie, sessionCookie } from '../../_lib/auth.js'
+import { ORIGIN, RP_ID, INVITE_ONLY, ADMIN_UIDS } from '../../_lib/env.js'
+import { store } from '../../_lib/store.js'
 
 const isAdmin = user => !!user && (user.admin === true || ADMIN_UIDS.includes(user.id))
 
